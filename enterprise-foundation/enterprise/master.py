@@ -15,6 +15,7 @@ from .config import Settings
 from .db import Database
 from .memory import MemoryStore, Scope
 from .observability import Telemetry
+from .pricing import cost_usd
 from .orchestrator import LLMPlanner, Orchestrator, Outcome, Task
 from .registry import AgentRegistry, AgentSpec, ToolRegistry, ToolSpec
 from .safeguards import Governance, KillSwitch
@@ -97,7 +98,10 @@ class Enterprise:
             out = agent.invoke({"messages": [("user", prompt)]}, config=cfg)
             msgs = out["messages"]
             tokens = sum((getattr(m, "usage_metadata", None) or {}).get("total_tokens", 0) for m in msgs)
-            return Outcome(text=str(msgs[-1].content), tokens=tokens)
+            ins = sum((getattr(m, "usage_metadata", None) or {}).get("input_tokens", 0) for m in msgs)
+            outs = sum((getattr(m, "usage_metadata", None) or {}).get("output_tokens", 0) for m in msgs)
+            usd, _priced = cost_usd(spec.model, ins, outs)
+            return Outcome(text=str(msgs[-1].content), tokens=tokens, usd=usd)
         return _exec
 
     def on_gap(self, oid: str, cap: str) -> None:

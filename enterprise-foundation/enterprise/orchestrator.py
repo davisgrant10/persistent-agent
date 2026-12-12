@@ -132,9 +132,16 @@ class Orchestrator:
             caps = sorted({c for a in self.agents.all("active") for c in a.capabilities})
             tasks = plan or self.planner(objective, caps, self._context(objective))
             validate_plan(tasks, self.s.max_tasks_per_objective)
+            self.db.execute("UPDATE objectives SET plan=? WHERE id=?", (json.dumps([t.model_dump() for t in tasks]), oid))
+            done0: dict[str, str] = {}
             for t in tasks:
-                self._set_task(t, oid, "pending")
-            self._execute(oid, tasks, budget, res)
+                prior = self.db.query("SELECT status,result FROM tasks WHERE id=?", (f"{oid}:{t.id}",))
+                if prior and prior[0]["status"] == "done":      # resume: keep checkpointed work
+                    done0[t.id] = prior[0]["result"]
+                else:
+                    self._set_task(t, oid, "pending")
+            res.results.update(done0)
+            self._execute(oid, tasks, budget, res, done0)
         except EmergencyStop as e:
             res.status = "stopped"; res.failures["_"] = str(e)
         except BudgetExceeded as e:
@@ -152,10 +159,19 @@ class Orchestrator:
                         tokens=res.spent_tokens, cost_usd=res.spent_usd, detail=res.status)
         return res
 
-    def _execute(self, oid: str, tasks: list[Task], budget: Budget, res: ObjectiveResult) -> None:
-        done: dict[str, str] = {}
+    def resume(self, objective_id: str) -> ObjectiveResult:
+        """Re-run an interrupted/partial objective from its saved plan; tasks already 'done' are not re-executed."""
+        row = self.db.query("SELECT text, plan FROM objectives WHERE id=?", (objective_id,))
+        if not row or not row[0]["plan"]:
+            raise KeyError(f"no resumable plan for objective {objective_id}")
+        plan = [Task.model_validate(x) for x in json.loads(row[0]["plan"])]
+        return self.run(row[0]["text"], oid=objective_id, plan=plan)
+
+    def _execute(self, oid: str, tasks: list[Task], budget: Budget, res: ObjectiveResult,
+                 done0: dict[str, str] | None = None) -> None:
+        done: dict[str, str] = dict(done0 or {})
         dead: set[str] = set()
-        pending = {t.id: t for t in tasks}
+        pending = {t.id: t for t in tasks if t.id not in done}
         with ThreadPoolExecutor(max_workers=self.s.max_concurrency) as pool:
             while pending:
                 self.gov.kill.check()

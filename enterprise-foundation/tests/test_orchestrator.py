@@ -96,3 +96,19 @@ def test_plan_validation():
         validate_plan([Task(id="a", title="", capability="c", depends_on=["b"]), Task(id="b", title="", capability="c", depends_on=["a"])], 10)
     with pytest.raises(ValueError):
         validate_plan([Task(id="a", title="", capability="c", depends_on=["zzz"])], 10)
+
+
+def test_resume_skips_completed_tasks(ent):
+    ran = []
+
+    def ex(agent, task, deps, oid):
+        ran.append(task.id)
+        if task.id == "b" and ran.count("b") <= 3:      # fails all 3 attempts on first run
+            raise RuntimeError("down")
+        return Outcome("ok")
+    o = make(ent, ex)
+    r1 = o.run("x", plan=plan3())
+    assert r1.status == "partial" and ran.count("a") == 1
+    r2 = o.resume(r1.objective_id)
+    assert r2.status == "completed" and ran.count("a") == 1      # 'a' was not re-run
+    assert set(r2.results) == {"a", "b", "c"}

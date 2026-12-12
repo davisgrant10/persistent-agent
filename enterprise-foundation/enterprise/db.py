@@ -39,6 +39,10 @@ class Database:
         self._conn.row_factory = sqlite3.Row
         with self._lock:
             self._conn.executescript(SCHEMA)
+            cols = [r[1] for r in self._conn.execute("PRAGMA table_info(objectives)")]
+            if "plan" not in cols:   # lightweight migration for Phase-1 databases
+                self._conn.execute("ALTER TABLE objectives ADD COLUMN plan TEXT")
+                self._conn.commit()
 
     @contextmanager
     def tx(self):

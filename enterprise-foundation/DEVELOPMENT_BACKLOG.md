@@ -1,6 +1,6 @@
 # Backlog (priority order)
 1. Supply credentials; run a live smoke test of master agent + one objective; capture first real LangSmith traces.
-2. Cost accounting: model price table -> `usd` in Outcome; budget enforcement uses real numbers (tokens already counted).
+2. (done offline) Cost accounting via price file; supply real prices.
 3. PostgreSQL/Supabase backend for `Database` (schema is plain SQL) + pgvector semantic memory retrieval.
 4. LangGraph checkpointer for deep-agent runs; orchestrator `resume(objective_id)` (task checkpoints already stored).
 5. MCP adapter (langchain-mcp-adapters) and read-only SQL tool kinds (currently raise NotImplementedError).
