@@ -1,16 +1,39 @@
 """Agent Factory: create DRAFT agents, run functional/security/performance gates, activate only on pass (by human/system)."""
+
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 from .registry import AgentRegistry, AgentSpec, ToolRegistry
 from .safeguards import Governance
 
-HARD_CAPS = {"max_tokens": 500_000, "max_usd": 5.0, "max_retries": 5, "max_recursion": 60, "timeout_s": 900}
-FORBIDDEN_PERMISSIONS = {"grant_tool", "approve_tool", "activate_agent", "change_credentials", "deploy_production",
-                         "destructive_db", "financial_transaction", "change_budget"}
-REQUIRED_FIELDS = ["name", "description", "department", "responsibilities", "system_instructions", "model",
-                   "evaluation_criteria", "escalation"]
+HARD_CAPS = {
+    "max_tokens": 500_000,
+    "max_usd": 5.0,
+    "max_retries": 5,
+    "max_recursion": 60,
+    "timeout_s": 900,
+}
+FORBIDDEN_PERMISSIONS = {
+    "grant_tool",
+    "approve_tool",
+    "activate_agent",
+    "change_credentials",
+    "deploy_production",
+    "destructive_db",
+    "financial_transaction",
+    "change_budget",
+}
+REQUIRED_FIELDS = [
+    "name",
+    "description",
+    "department",
+    "responsibilities",
+    "system_instructions",
+    "model",
+    "evaluation_criteria",
+    "escalation",
+]
 
 
 class AgentFactory:
@@ -47,7 +70,9 @@ class AgentFactory:
         problems = []
         bad = FORBIDDEN_PERMISSIONS & set(a.permissions)
         if bad:
-            problems.append(f"agents may not hold privileged permissions: {sorted(bad)}")
+            problems.append(
+                f"agents may not hold privileged permissions: {sorted(bad)}"
+            )
         for t in a.tools:
             ts = self.tools.get(t)
             if ts and ts.risk == "high":
@@ -56,7 +81,9 @@ class AgentFactory:
             problems.append("suspicious instruction text")
         return problems
 
-    def _performance(self, a: AgentSpec, smoke: Callable[[AgentSpec], bool] | None) -> list[str]:
+    def _performance(
+        self, a: AgentSpec, smoke: Callable[[AgentSpec], bool] | None
+    ) -> list[str]:
         problems = []
         for k, cap in HARD_CAPS.items():
             if getattr(a.limits, k) > cap:
@@ -69,13 +96,21 @@ class AgentFactory:
                 problems.append(f"smoke test raised {e!r}")
         return problems
 
-    def evaluate(self, agent_id: str, smoke: Callable[[AgentSpec], bool] | None = None) -> dict:
+    def evaluate(
+        self, agent_id: str, smoke: Callable[[AgentSpec], bool] | None = None
+    ) -> dict:
         a = self.agents.get(agent_id)
         if a is None:
             raise KeyError(agent_id)
-        report = {"functional": self._functional(a), "security": self._security(a),
-                  "performance": self._performance(a, smoke), "smoke_executed": smoke is not None}
-        report["passed"] = not (report["functional"] or report["security"] or report["performance"])
+        report = {
+            "functional": self._functional(a),
+            "security": self._security(a),
+            "performance": self._performance(a, smoke),
+            "smoke_executed": smoke is not None,
+        }
+        report["passed"] = not (
+            report["functional"] or report["security"] or report["performance"]
+        )
         a.evaluation = report
         if report["passed"]:
             a.status = "approved"
@@ -86,7 +121,9 @@ class AgentFactory:
         self.gov.authorize(actor, "activate_agent", agent_id)
         a = self.agents.get(agent_id)
         if a is None or a.status != "approved" or not a.evaluation.get("passed"):
-            raise ValueError(f"agent '{agent_id}' has not passed evaluation (status={a.status if a else None})")
+            raise ValueError(
+                f"agent '{agent_id}' has not passed evaluation (status={a.status if a else None})"
+            )
         self.agents.set_status(agent_id, "active", note=f"activated by {actor}")
 
     def suspend(self, actor: str, agent_id: str, reason: str) -> None:

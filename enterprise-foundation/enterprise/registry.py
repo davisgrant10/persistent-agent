@@ -1,4 +1,5 @@
 """Centralized agent and tool registries, persisted as AGENT_REGISTRY.json / TOOL_REGISTRY.json (human-readable, git-diffable)."""
+
 from __future__ import annotations
 
 import json
@@ -29,10 +30,14 @@ class ToolSpec(BaseModel):
     name: str
     description: str
     kind: Literal["python", "rest_api", "mcp_server", "sql_readonly"] = "python"
-    config: dict = Field(default_factory=dict)         # kind-specific (url, allowed_hosts, mcp command...)
+    config: dict = Field(
+        default_factory=dict
+    )  # kind-specific (url, allowed_hosts, mcp command...)
     input_schema: dict = Field(default_factory=dict)
     output_schema: dict = Field(default_factory=dict)
-    risk: Literal["low", "medium", "high"] = "low"     # high = needs human approval for every grant
+    risk: Literal["low", "medium", "high"] = (
+        "low"  # high = needs human approval for every grant
+    )
     test_cases: list[dict] = Field(default_factory=list)
     status: Status = "draft"
     version: int = 1
@@ -51,10 +56,22 @@ class AgentSpec(BaseModel):
     model: str = "anthropic:claude-sonnet-5-5"
     tools: list[str] = Field(default_factory=list)
     skills: list[str] = Field(default_factory=list)
-    capabilities: list[str] = Field(default_factory=list)     # capability tags used by the orchestrator for routing
+    capabilities: list[str] = Field(
+        default_factory=list
+    )  # capability tags used by the orchestrator for routing
     memory_namespaces: list[str] = Field(default_factory=list)
-    input_schema: dict = Field(default_factory=lambda: {"type": "object", "properties": {"task": {"type": "string"}}})
-    output_schema: dict = Field(default_factory=lambda: {"type": "object", "properties": {"result": {"type": "string"}}})
+    input_schema: dict = Field(
+        default_factory=lambda: {
+            "type": "object",
+            "properties": {"task": {"type": "string"}},
+        }
+    )
+    output_schema: dict = Field(
+        default_factory=lambda: {
+            "type": "object",
+            "properties": {"result": {"type": "string"}},
+        }
+    )
     permissions: list[str] = Field(default_factory=list)
     limits: Limits = Field(default_factory=Limits)
     evaluation_criteria: list[str] = Field(default_factory=list)
@@ -83,8 +100,11 @@ class _JsonRegistry:
 
     def _save(self) -> None:
         with self._lock:
-            payload = {"schema_version": 1, "updated_at": _now(),
-                       self.root_key: [m.model_dump() for m in self._items.values()]}
+            payload = {
+                "schema_version": 1,
+                "updated_at": _now(),
+                self.root_key: [m.model_dump() for m in self._items.values()],
+            }
             tmp = self.path.with_suffix(".tmp")
             tmp.write_text(json.dumps(payload, indent=2))
             tmp.replace(self.path)
@@ -100,15 +120,23 @@ class _JsonRegistry:
             old = self._items.get(getattr(item, self.id_field))
             if old is not None:
                 item.version = old.version + 1
-                item.history = old.history + [{"version": old.version, "at": _now(), "note": note,
-                                               "snapshot": old.model_dump(exclude={"history"})}]
+                item.history = old.history + [
+                    {
+                        "version": old.version,
+                        "at": _now(),
+                        "note": note,
+                        "snapshot": old.model_dump(exclude={"history"}),
+                    }
+                ]
             self._items[getattr(item, self.id_field)] = item
             self._save()
 
     def set_status(self, item_id: str, status: Status, note: str = "") -> None:
         with self._lock:
             m = self._items[item_id]
-            m.history.append({"at": _now(), "note": f"status {m.status} -> {status}. {note}"})
+            m.history.append(
+                {"at": _now(), "note": f"status {m.status} -> {status}. {note}"}
+            )
             m.status = status
             self._save()
 
@@ -123,6 +151,12 @@ class AgentRegistry(_JsonRegistry):
     def children(self, agent_id: str) -> list[AgentSpec]:
         return [a for a in self._items.values() if a.supervisor == agent_id]
 
-    def with_capability(self, capability: str, active_only: bool = True) -> list[AgentSpec]:
-        return [a for a in self._items.values()
-                if capability in a.capabilities and (a.status == "active" or not active_only)]
+    def with_capability(
+        self, capability: str, active_only: bool = True
+    ) -> list[AgentSpec]:
+        return [
+            a
+            for a in self._items.values()
+            if capability in a.capabilities
+            and (a.status == "active" or not active_only)
+        ]

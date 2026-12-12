@@ -1,4 +1,5 @@
 """Tiny SQLite layer (stdlib). Phase 1 store; the schema is plain SQL so it can move to PostgreSQL/Supabase later."""
+
 from __future__ import annotations
 
 import sqlite3
@@ -40,7 +41,7 @@ class Database:
         with self._lock:
             self._conn.executescript(SCHEMA)
             cols = [r[1] for r in self._conn.execute("PRAGMA table_info(objectives)")]
-            if "plan" not in cols:   # lightweight migration for Phase-1 databases
+            if "plan" not in cols:  # lightweight migration for Phase-1 databases
                 self._conn.execute("ALTER TABLE objectives ADD COLUMN plan TEXT")
                 self._conn.commit()
 
