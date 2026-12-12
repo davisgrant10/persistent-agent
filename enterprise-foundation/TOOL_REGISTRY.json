@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-12T16:42:48.762783+00:00",
+  "tools": [
+    {
+      "tool_id": "memory_recall",
+      "name": "memory_recall",
+      "description": "Search verified organizational memory for a keyword. Returns matching entries with sources.",
+      "kind": "python",
+      "config": {},
+      "input_schema": {},
+      "output_schema": {},
+      "risk": "low",
+      "test_cases": [
+        {
+          "input": {
+            "query": "zzz-nothing"
+          },
+          "expect_contains": "[]"
+        }
+      ],
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.758910+00:00",
+          "note": "test run",
+          "snapshot": {
+            "tool_id": "memory_recall",
+            "name": "memory_recall",
+            "description": "Search verified organizational memory for a keyword. Returns matching entries with sources.",
+            "kind": "python",
+            "config": {},
+            "input_schema": {},
+            "output_schema": {},
+            "risk": "low",
+            "test_cases": [
+              {
+                "input": {
+                  "query": "zzz-nothing"
+                },
+                "expect_contains": "[]"
+              }
+            ],
+            "status": "draft",
+            "version": 2,
+            "metrics": {
+              "last_test": {
+                "passed": true,
+                "n": 1
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.759073+00:00",
+          "note": "status draft -> active. approved by system:bootstrap"
+        }
+      ],
+      "metrics": {
+        "last_test": {
+          "passed": true,
+          "n": 1
+        }
+      }
+    },
+    {
+      "tool_id": "memory_remember",
+      "name": "memory_remember",
+      "description": "Store a research finding as UNVERIFIED memory (requires a source). A human/system must verify it.",
+      "kind": "python",
+      "config": {},
+      "input_schema": {},
+      "output_schema": {},
+      "risk": "low",
+      "test_cases": [
+        {
+          "input": {
+            "key": "_selftest",
+            "value": "x",
+            "source": "selftest"
+          },
+          "expect_contains": "unverified"
+        }
+      ],
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.761013+00:00",
+          "note": "test run",
+          "snapshot": {
+            "tool_id": "memory_remember",
+            "name": "memory_remember",
+            "description": "Store a research finding as UNVERIFIED memory (requires a source). A human/system must verify it.",
+            "kind": "python",
+            "config": {},
+            "input_schema": {},
+            "output_schema": {},
+            "risk": "low",
+            "test_cases": [
+              {
+                "input": {
+                  "key": "_selftest",
+                  "value": "x",
+                  "source": "selftest"
+                },
+                "expect_contains": "unverified"
+              }
+            ],
+            "status": "draft",
+            "version": 2,
+            "metrics": {
+              "last_test": {
+                "passed": true,
+                "n": 1
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.761281+00:00",
+          "note": "status draft -> active. approved by system:bootstrap"
+        }
+      ],
+      "metrics": {
+        "last_test": {
+          "passed": true,
+          "n": 1
+        }
+      }
+    },
+    {
+      "tool_id": "list_registered_agents",
+      "name": "list_registered_agents",
+      "description": "List active agents with department and capability tags.",
+      "kind": "python",
+      "config": {},
+      "input_schema": {},
+      "output_schema": {},
+      "risk": "low",
+      "test_cases": [
+        {
+          "input": {},
+          "expect_contains": "["
+        }
+      ],
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.762568+00:00",
+          "note": "test run",
+          "snapshot": {
+            "tool_id": "list_registered_agents",
+            "name": "list_registered_agents",
+            "description": "List active agents with department and capability tags.",
+            "kind": "python",
+            "config": {},
+            "input_schema": {},
+            "output_schema": {},
+            "risk": "low",
+            "test_cases": [
+              {
+                "input": {},
+                "expect_contains": "["
+              }
+            ],
+            "status": "draft",
+            "version": 2,
+            "metrics": {
+              "last_test": {
+                "passed": true,
+                "n": 1
+              }
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.762779+00:00",
+          "note": "status draft -> active. approved by system:bootstrap"
+        }
+      ],
+      "metrics": {
+        "last_test": {
+          "passed": true,
+          "n": 1
+        }
+      }
+    }
+  ]
+}

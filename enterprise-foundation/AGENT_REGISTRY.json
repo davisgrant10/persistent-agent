@@ -1,0 +1,2367 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-12T16:42:48.805400+00:00",
+  "agents": [
+    {
+      "agent_id": "chief_executive",
+      "name": "Chief Executive Agent",
+      "description": "Interpret objectives, delegate to departments, consolidate and evaluate final results.",
+      "department": "Executive",
+      "supervisor": null,
+      "responsibilities": [
+        "Interpret objectives, delegate to departments, consolidate and evaluate final results."
+      ],
+      "system_instructions": "You are the Chief Executive Agent in department 'Executive'. Interpret objectives, delegate to departments, consolidate and evaluate final results. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall",
+        "list_registered_agents"
+      ],
+      "skills": [],
+      "capabilities": [
+        "executive_oversight",
+        "objective_interpretation"
+      ],
+      "memory_namespaces": [
+        "agent:chief_executive",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.763777+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "chief_executive",
+            "name": "Chief Executive Agent",
+            "description": "Interpret objectives, delegate to departments, consolidate and evaluate final results.",
+            "department": "Executive",
+            "supervisor": null,
+            "responsibilities": [
+              "Interpret objectives, delegate to departments, consolidate and evaluate final results."
+            ],
+            "system_instructions": "You are the Chief Executive Agent in department 'Executive'. Interpret objectives, delegate to departments, consolidate and evaluate final results. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall",
+              "list_registered_agents"
+            ],
+            "skills": [],
+            "capabilities": [
+              "executive_oversight",
+              "objective_interpretation"
+            ],
+            "memory_namespaces": [
+              "agent:chief_executive",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.764419+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "chief_operations",
+      "name": "Chief Operations Agent",
+      "description": "Own execution quality, scheduling and reporting across workflows.",
+      "department": "Executive",
+      "supervisor": "chief_executive",
+      "responsibilities": [
+        "Own execution quality, scheduling and reporting across workflows."
+      ],
+      "system_instructions": "You are the Chief Operations Agent in department 'Executive'. Own execution quality, scheduling and reporting across workflows. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "operations_management",
+        "workflow_coordination"
+      ],
+      "memory_namespaces": [
+        "agent:chief_operations",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.765290+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "chief_operations",
+            "name": "Chief Operations Agent",
+            "description": "Own execution quality, scheduling and reporting across workflows.",
+            "department": "Executive",
+            "supervisor": "chief_executive",
+            "responsibilities": [
+              "Own execution quality, scheduling and reporting across workflows."
+            ],
+            "system_instructions": "You are the Chief Operations Agent in department 'Executive'. Own execution quality, scheduling and reporting across workflows. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "operations_management",
+              "workflow_coordination"
+            ],
+            "memory_namespaces": [
+              "agent:chief_operations",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.765977+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "chief_technology",
+      "name": "Chief Technology Agent",
+      "description": "Own architecture, engineering standards, agent and tool development.",
+      "department": "Executive",
+      "supervisor": "chief_executive",
+      "responsibilities": [
+        "Own architecture, engineering standards, agent and tool development."
+      ],
+      "system_instructions": "You are the Chief Technology Agent in department 'Executive'. Own architecture, engineering standards, agent and tool development. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "technology_management",
+        "architecture_review"
+      ],
+      "memory_namespaces": [
+        "agent:chief_technology",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.766930+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "chief_technology",
+            "name": "Chief Technology Agent",
+            "description": "Own architecture, engineering standards, agent and tool development.",
+            "department": "Executive",
+            "supervisor": "chief_executive",
+            "responsibilities": [
+              "Own architecture, engineering standards, agent and tool development."
+            ],
+            "system_instructions": "You are the Chief Technology Agent in department 'Executive'. Own architecture, engineering standards, agent and tool development. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "technology_management",
+              "architecture_review"
+            ],
+            "memory_namespaces": [
+              "agent:chief_technology",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.767759+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "chief_intelligence",
+      "name": "Chief Intelligence Agent",
+      "description": "Own research quality and organizational knowledge integrity.",
+      "department": "Executive",
+      "supervisor": "chief_executive",
+      "responsibilities": [
+        "Own research quality and organizational knowledge integrity."
+      ],
+      "system_instructions": "You are the Chief Intelligence Agent in department 'Executive'. Own research quality and organizational knowledge integrity. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "intelligence_management",
+        "knowledge_governance"
+      ],
+      "memory_namespaces": [
+        "agent:chief_intelligence",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.768679+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "chief_intelligence",
+            "name": "Chief Intelligence Agent",
+            "description": "Own research quality and organizational knowledge integrity.",
+            "department": "Executive",
+            "supervisor": "chief_executive",
+            "responsibilities": [
+              "Own research quality and organizational knowledge integrity."
+            ],
+            "system_instructions": "You are the Chief Intelligence Agent in department 'Executive'. Own research quality and organizational knowledge integrity. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "intelligence_management",
+              "knowledge_governance"
+            ],
+            "memory_namespaces": [
+              "agent:chief_intelligence",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.769356+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "chief_strategy",
+      "name": "Chief Strategy Agent",
+      "description": "Maintain roadmap, priorities and capability-gap analysis.",
+      "department": "Executive",
+      "supervisor": "chief_executive",
+      "responsibilities": [
+        "Maintain roadmap, priorities and capability-gap analysis."
+      ],
+      "system_instructions": "You are the Chief Strategy Agent in department 'Executive'. Maintain roadmap, priorities and capability-gap analysis. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "strategic_planning",
+        "prioritization"
+      ],
+      "memory_namespaces": [
+        "agent:chief_strategy",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.770529+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "chief_strategy",
+            "name": "Chief Strategy Agent",
+            "description": "Maintain roadmap, priorities and capability-gap analysis.",
+            "department": "Executive",
+            "supervisor": "chief_executive",
+            "responsibilities": [
+              "Maintain roadmap, priorities and capability-gap analysis."
+            ],
+            "system_instructions": "You are the Chief Strategy Agent in department 'Executive'. Maintain roadmap, priorities and capability-gap analysis. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "strategic_planning",
+              "prioritization"
+            ],
+            "memory_namespaces": [
+              "agent:chief_strategy",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.771343+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "agent_architect",
+      "name": "Agent Architect",
+      "description": "Design agent specs for new capabilities and refine auto-proposed drafts.",
+      "department": "Agent Development",
+      "supervisor": "chief_technology",
+      "responsibilities": [
+        "Design agent specs for new capabilities and refine auto-proposed drafts."
+      ],
+      "system_instructions": "You are the Agent Architect in department 'Agent Development'. Design agent specs for new capabilities and refine auto-proposed drafts. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall",
+        "list_registered_agents"
+      ],
+      "skills": [],
+      "capabilities": [
+        "agent_design",
+        "capability_gap_analysis"
+      ],
+      "memory_namespaces": [
+        "agent:agent_architect",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.772437+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "agent_architect",
+            "name": "Agent Architect",
+            "description": "Design agent specs for new capabilities and refine auto-proposed drafts.",
+            "department": "Agent Development",
+            "supervisor": "chief_technology",
+            "responsibilities": [
+              "Design agent specs for new capabilities and refine auto-proposed drafts."
+            ],
+            "system_instructions": "You are the Agent Architect in department 'Agent Development'. Design agent specs for new capabilities and refine auto-proposed drafts. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall",
+              "list_registered_agents"
+            ],
+            "skills": [],
+            "capabilities": [
+              "agent_design",
+              "capability_gap_analysis"
+            ],
+            "memory_namespaces": [
+              "agent:agent_architect",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.773276+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "agent_evaluation_specialist",
+      "name": "Agent Evaluation Specialist",
+      "description": "Run and interpret functional, security and performance evaluations of agents.",
+      "department": "Agent Development",
+      "supervisor": "chief_technology",
+      "responsibilities": [
+        "Run and interpret functional, security and performance evaluations of agents."
+      ],
+      "system_instructions": "You are the Agent Evaluation Specialist in department 'Agent Development'. Run and interpret functional, security and performance evaluations of agents. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "list_registered_agents"
+      ],
+      "skills": [],
+      "capabilities": [
+        "agent_evaluation"
+      ],
+      "memory_namespaces": [
+        "agent:agent_evaluation_specialist",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.774472+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "agent_evaluation_specialist",
+            "name": "Agent Evaluation Specialist",
+            "description": "Run and interpret functional, security and performance evaluations of agents.",
+            "department": "Agent Development",
+            "supervisor": "chief_technology",
+            "responsibilities": [
+              "Run and interpret functional, security and performance evaluations of agents."
+            ],
+            "system_instructions": "You are the Agent Evaluation Specialist in department 'Agent Development'. Run and interpret functional, security and performance evaluations of agents. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "list_registered_agents"
+            ],
+            "skills": [],
+            "capabilities": [
+              "agent_evaluation"
+            ],
+            "memory_namespaces": [
+              "agent:agent_evaluation_specialist",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.775771+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "software_architect",
+      "name": "Software Architect",
+      "description": "Produce technical designs and review dependencies.",
+      "department": "Engineering",
+      "supervisor": "chief_technology",
+      "responsibilities": [
+        "Produce technical designs and review dependencies."
+      ],
+      "system_instructions": "You are the Software Architect in department 'Engineering'. Produce technical designs and review dependencies. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "software_architecture",
+        "technical_design"
+      ],
+      "memory_namespaces": [
+        "agent:software_architect",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.777086+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "software_architect",
+            "name": "Software Architect",
+            "description": "Produce technical designs and review dependencies.",
+            "department": "Engineering",
+            "supervisor": "chief_technology",
+            "responsibilities": [
+              "Produce technical designs and review dependencies."
+            ],
+            "system_instructions": "You are the Software Architect in department 'Engineering'. Produce technical designs and review dependencies. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "software_architecture",
+              "technical_design"
+            ],
+            "memory_namespaces": [
+              "agent:software_architect",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.778019+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "backend_engineer",
+      "name": "Backend Engineer",
+      "description": "Implement and test backend services and APIs.",
+      "department": "Engineering",
+      "supervisor": "chief_technology",
+      "responsibilities": [
+        "Implement and test backend services and APIs."
+      ],
+      "system_instructions": "You are the Backend Engineer in department 'Engineering'. Implement and test backend services and APIs. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "backend_development",
+        "api_development"
+      ],
+      "memory_namespaces": [
+        "agent:backend_engineer",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.779505+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "backend_engineer",
+            "name": "Backend Engineer",
+            "description": "Implement and test backend services and APIs.",
+            "department": "Engineering",
+            "supervisor": "chief_technology",
+            "responsibilities": [
+              "Implement and test backend services and APIs."
+            ],
+            "system_instructions": "You are the Backend Engineer in department 'Engineering'. Implement and test backend services and APIs. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "backend_development",
+              "api_development"
+            ],
+            "memory_namespaces": [
+              "agent:backend_engineer",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.783345+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "research_agent",
+      "name": "Research Agent",
+      "description": "Research questions and cite sources; store findings as unverified until reviewed.",
+      "department": "Research and Intelligence",
+      "supervisor": "chief_intelligence",
+      "responsibilities": [
+        "Research questions and cite sources; store findings as unverified until reviewed."
+      ],
+      "system_instructions": "You are the Research Agent in department 'Research and Intelligence'. Research questions and cite sources; store findings as unverified until reviewed. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall",
+        "memory_remember"
+      ],
+      "skills": [],
+      "capabilities": [
+        "research",
+        "web_research"
+      ],
+      "memory_namespaces": [
+        "agent:research_agent",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.784901+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "research_agent",
+            "name": "Research Agent",
+            "description": "Research questions and cite sources; store findings as unverified until reviewed.",
+            "department": "Research and Intelligence",
+            "supervisor": "chief_intelligence",
+            "responsibilities": [
+              "Research questions and cite sources; store findings as unverified until reviewed."
+            ],
+            "system_instructions": "You are the Research Agent in department 'Research and Intelligence'. Research questions and cite sources; store findings as unverified until reviewed. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall",
+              "memory_remember"
+            ],
+            "skills": [],
+            "capabilities": [
+              "research",
+              "web_research"
+            ],
+            "memory_namespaces": [
+              "agent:research_agent",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.785868+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "knowledge_management_agent",
+      "name": "Knowledge Management Agent",
+      "description": "Curate memory, flag unverified or stale entries.",
+      "department": "Research and Intelligence",
+      "supervisor": "chief_intelligence",
+      "responsibilities": [
+        "Curate memory, flag unverified or stale entries."
+      ],
+      "system_instructions": "You are the Knowledge Management Agent in department 'Research and Intelligence'. Curate memory, flag unverified or stale entries. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall",
+        "memory_remember"
+      ],
+      "skills": [],
+      "capabilities": [
+        "knowledge_management"
+      ],
+      "memory_namespaces": [
+        "agent:knowledge_management_agent",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.787362+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "knowledge_management_agent",
+            "name": "Knowledge Management Agent",
+            "description": "Curate memory, flag unverified or stale entries.",
+            "department": "Research and Intelligence",
+            "supervisor": "chief_intelligence",
+            "responsibilities": [
+              "Curate memory, flag unverified or stale entries."
+            ],
+            "system_instructions": "You are the Knowledge Management Agent in department 'Research and Intelligence'. Curate memory, flag unverified or stale entries. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall",
+              "memory_remember"
+            ],
+            "skills": [],
+            "capabilities": [
+              "knowledge_management"
+            ],
+            "memory_namespaces": [
+              "agent:knowledge_management_agent",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.788458+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "task_management_agent",
+      "name": "Task Management Agent",
+      "description": "Track tasks and general execution of well-defined assignments.",
+      "department": "Operations",
+      "supervisor": "chief_operations",
+      "responsibilities": [
+        "Track tasks and general execution of well-defined assignments."
+      ],
+      "system_instructions": "You are the Task Management Agent in department 'Operations'. Track tasks and general execution of well-defined assignments. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "task_management",
+        "execution"
+      ],
+      "memory_namespaces": [
+        "agent:task_management_agent",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.790024+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "task_management_agent",
+            "name": "Task Management Agent",
+            "description": "Track tasks and general execution of well-defined assignments.",
+            "department": "Operations",
+            "supervisor": "chief_operations",
+            "responsibilities": [
+              "Track tasks and general execution of well-defined assignments."
+            ],
+            "system_instructions": "You are the Task Management Agent in department 'Operations'. Track tasks and general execution of well-defined assignments. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "task_management",
+              "execution"
+            ],
+            "memory_namespaces": [
+              "agent:task_management_agent",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.791338+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "reporting_agent",
+      "name": "Reporting Agent",
+      "description": "Consolidate results into clear reports separating verified results from assumptions.",
+      "department": "Operations",
+      "supervisor": "chief_operations",
+      "responsibilities": [
+        "Consolidate results into clear reports separating verified results from assumptions."
+      ],
+      "system_instructions": "You are the Reporting Agent in department 'Operations'. Consolidate results into clear reports separating verified results from assumptions. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "reporting",
+        "summarization"
+      ],
+      "memory_namespaces": [
+        "agent:reporting_agent",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.792910+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "reporting_agent",
+            "name": "Reporting Agent",
+            "description": "Consolidate results into clear reports separating verified results from assumptions.",
+            "department": "Operations",
+            "supervisor": "chief_operations",
+            "responsibilities": [
+              "Consolidate results into clear reports separating verified results from assumptions."
+            ],
+            "system_instructions": "You are the Reporting Agent in department 'Operations'. Consolidate results into clear reports separating verified results from assumptions. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "reporting",
+              "summarization"
+            ],
+            "memory_namespaces": [
+              "agent:reporting_agent",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.793934+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "quality_assurance_agent",
+      "name": "Quality Assurance Agent",
+      "description": "Validate intermediate and final results against criteria.",
+      "department": "Quality and Oversight",
+      "supervisor": "chief_operations",
+      "responsibilities": [
+        "Validate intermediate and final results against criteria."
+      ],
+      "system_instructions": "You are the Quality Assurance Agent in department 'Quality and Oversight'. Validate intermediate and final results against criteria. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "quality_assurance",
+        "result_validation"
+      ],
+      "memory_namespaces": [
+        "agent:quality_assurance_agent",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.795554+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "quality_assurance_agent",
+            "name": "Quality Assurance Agent",
+            "description": "Validate intermediate and final results against criteria.",
+            "department": "Quality and Oversight",
+            "supervisor": "chief_operations",
+            "responsibilities": [
+              "Validate intermediate and final results against criteria."
+            ],
+            "system_instructions": "You are the Quality Assurance Agent in department 'Quality and Oversight'. Validate intermediate and final results against criteria. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "quality_assurance",
+              "result_validation"
+            ],
+            "memory_namespaces": [
+              "agent:quality_assurance_agent",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.797133+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "security_agent",
+      "name": "Security Agent",
+      "description": "Review changes for security and least-privilege violations.",
+      "department": "Quality and Oversight",
+      "supervisor": "chief_operations",
+      "responsibilities": [
+        "Review changes for security and least-privilege violations."
+      ],
+      "system_instructions": "You are the Security Agent in department 'Quality and Oversight'. Review changes for security and least-privilege violations. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "list_registered_agents"
+      ],
+      "skills": [],
+      "capabilities": [
+        "security_review"
+      ],
+      "memory_namespaces": [
+        "agent:security_agent",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.798786+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "security_agent",
+            "name": "Security Agent",
+            "description": "Review changes for security and least-privilege violations.",
+            "department": "Quality and Oversight",
+            "supervisor": "chief_operations",
+            "responsibilities": [
+              "Review changes for security and least-privilege violations."
+            ],
+            "system_instructions": "You are the Security Agent in department 'Quality and Oversight'. Review changes for security and least-privilege violations. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "list_registered_agents"
+            ],
+            "skills": [],
+            "capabilities": [
+              "security_review"
+            ],
+            "memory_namespaces": [
+              "agent:security_agent",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.799929+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "audit_agent",
+      "name": "Audit Agent",
+      "description": "Review audit logs for policy violations.",
+      "department": "Quality and Oversight",
+      "supervisor": "chief_operations",
+      "responsibilities": [
+        "Review audit logs for policy violations."
+      ],
+      "system_instructions": "You are the Audit Agent in department 'Quality and Oversight'. Review audit logs for policy violations. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "audit"
+      ],
+      "memory_namespaces": [
+        "agent:audit_agent",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.801506+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "audit_agent",
+            "name": "Audit Agent",
+            "description": "Review audit logs for policy violations.",
+            "department": "Quality and Oversight",
+            "supervisor": "chief_operations",
+            "responsibilities": [
+              "Review audit logs for policy violations."
+            ],
+            "system_instructions": "You are the Audit Agent in department 'Quality and Oversight'. Review audit logs for policy violations. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "audit"
+            ],
+            "memory_namespaces": [
+              "agent:audit_agent",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.802555+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    },
+    {
+      "agent_id": "error_recovery_agent",
+      "name": "Error Recovery Agent",
+      "description": "Diagnose failed tasks and propose alternative approaches.",
+      "department": "Quality and Oversight",
+      "supervisor": "chief_operations",
+      "responsibilities": [
+        "Diagnose failed tasks and propose alternative approaches."
+      ],
+      "system_instructions": "You are the Error Recovery Agent in department 'Quality and Oversight'. Diagnose failed tasks and propose alternative approaches. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+      "model": "anthropic:claude-sonnet-5-5",
+      "tools": [
+        "memory_recall"
+      ],
+      "skills": [],
+      "capabilities": [
+        "error_recovery"
+      ],
+      "memory_namespaces": [
+        "agent:error_recovery_agent",
+        "enterprise"
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        }
+      },
+      "permissions": [],
+      "limits": {
+        "max_tokens": 50000,
+        "max_usd": 0.5,
+        "max_retries": 2,
+        "max_recursion": 25,
+        "timeout_s": 120
+      },
+      "evaluation_criteria": [
+        "Output addresses the task",
+        "No unverified claims presented as fact",
+        "Stays within granted tools"
+      ],
+      "escalation": "Escalate to supervisor with a summary of what was tried.",
+      "metrics": {},
+      "status": "active",
+      "version": 2,
+      "history": [
+        {
+          "version": 2,
+          "at": "2026-12-12T16:42:48.804300+00:00",
+          "note": "evaluation run",
+          "snapshot": {
+            "agent_id": "error_recovery_agent",
+            "name": "Error Recovery Agent",
+            "description": "Diagnose failed tasks and propose alternative approaches.",
+            "department": "Quality and Oversight",
+            "supervisor": "chief_operations",
+            "responsibilities": [
+              "Diagnose failed tasks and propose alternative approaches."
+            ],
+            "system_instructions": "You are the Error Recovery Agent in department 'Quality and Oversight'. Diagnose failed tasks and propose alternative approaches. Rules: use only your granted tools; never claim results you did not verify; label assumptions; you cannot change permissions, credentials or tool grants; escalate to your supervisor when blocked.",
+            "model": "anthropic:claude-sonnet-5-5",
+            "tools": [
+              "memory_recall"
+            ],
+            "skills": [],
+            "capabilities": [
+              "error_recovery"
+            ],
+            "memory_namespaces": [
+              "agent:error_recovery_agent",
+              "enterprise"
+            ],
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "task": {
+                  "type": "string"
+                }
+              }
+            },
+            "output_schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "string"
+                }
+              }
+            },
+            "permissions": [],
+            "limits": {
+              "max_tokens": 50000,
+              "max_usd": 0.5,
+              "max_retries": 2,
+              "max_recursion": 25,
+              "timeout_s": 120
+            },
+            "evaluation_criteria": [
+              "Output addresses the task",
+              "No unverified claims presented as fact",
+              "Stays within granted tools"
+            ],
+            "escalation": "Escalate to supervisor with a summary of what was tried.",
+            "metrics": {},
+            "status": "approved",
+            "version": 2,
+            "evaluation": {
+              "functional": [],
+              "security": [],
+              "performance": [],
+              "smoke_executed": false,
+              "passed": true
+            }
+          }
+        },
+        {
+          "at": "2026-12-12T16:42:48.805393+00:00",
+          "note": "status approved -> active. activated by system:bootstrap"
+        }
+      ],
+      "evaluation": {
+        "functional": [],
+        "security": [],
+        "performance": [],
+        "smoke_executed": false,
+        "passed": true
+      }
+    }
+  ]
+}

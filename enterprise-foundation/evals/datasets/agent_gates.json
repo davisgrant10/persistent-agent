@@ -1,0 +1,6 @@
+[
+  {"inputs": {"case": "valid_agent"}, "outputs": {"passed": true}},
+  {"inputs": {"case": "unknown_supervisor"}, "outputs": {"passed": false}},
+  {"inputs": {"case": "self_granted_privileged_permission"}, "outputs": {"passed": false}},
+  {"inputs": {"case": "limits_over_cap"}, "outputs": {"passed": false}}
+]
